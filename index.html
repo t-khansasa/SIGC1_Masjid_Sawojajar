@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS Masjid Sawojajar | Tahira Laili</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdfaf9;
+            /* Background krem kemerahan sangat pucat */
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar: Maroon Pastel Lembut */
+        .navbar {
+            background-color: #8d5d5d !important;
+        }
+
+        .section-container {
+            background: white;
+            border-radius: 15px;
+            color: #555;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(141, 93, 93, 0.05);
+            /* Shadow tipis warna maroon */
+        }
+
+        /* Hero Box: Gradasi Maroon Pastel ke Dusty Rose */
+        .hero-box {
+            background: linear-gradient(135deg, #8d5d5d 0%, #b88b8b 100%);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Judul dan Garis Bawah: Maroon Pastel */
+        .info-title {
+            color: #8d5d5d;
+            font-weight: 700;
+            font-size: 1.3rem;
+            border-bottom: 3px solid #b88b8b;
+            display: inline-block;
+            margin-bottom: 25px;
+            padding-bottom: 5px;
+        }
+
+        .section-container p {
+            font-size: 1rem;
+            line-height: 1.7;
+            text-align: justify;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .map-img-preview {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .map-header .btn {
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .map-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        
+        .stat-card {
+            border: 1px solid #f2e9e9;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            height: 100%;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: #b88b8b;
+            background: #fff9f9;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #8d5d5d;
+            margin-bottom: 5px;
+        }
+
+        
+        .benefit-card {
+            background: #fff5f5;
+            border: 1px solid #f2e1e1;
+            border-left: 5px solid #8d5d5d;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .benefit-title {
+            font-weight: 700;
+            color: #8d5d5d;
+            margin-bottom: 10px;
+        }
+
+        
+        .btn-outline-primary {
+            color: #8d5d5d;
+            border-color: #8d5d5d;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #8d5d5d;
+            border-color: #8d5d5d;
+            color: white;
+        }
+
+        
+        footer {
+            background: #7a4a4a;
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #f2e9e9;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="fa-solid fa-map-location-dot me-2"></i>WEBGIS MASJID</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero-box">
+            <h1 class="display-5 fw-bold">Sistem Informasi Geografis</h1>
+            <p class="lead">Analisis Peta Tematik Persebaran Masjid di Kelurahan Sawojajar</p>
+        </header>
+
+        <section class="section-container">
+            <div class="row align-items-center">
+                <div class="col-md-7 text-center">
+                    <img src="Layout Masjid Baru.png" class="map-img-preview" alt="Layout Peta">
+                </div>
+
+                <div class="col-md-5 px-4">
+                    <h3 class="info-title">Layout Peta</h3>
+                    <p>Peta tematik ini merupakan hasil analisis spasial menggunakan Sistem Informasi Geografis (SIG)
+                        untuk memetakan persebaran fasilitas ibadah di Kelurahan Sawojajar.</p>
+                    <p>Persebaran masjid di Kelurahan Sawojajar sangat merata dan terorganisir, mengikuti pola blok
+                        pemukiman sehingga setiap RW memiliki pusat ibadah yang mudah dijangkau.</p>
+                </div>
+            </div>
+        </section>
+        <section class="section-container">
+            <h3 class="info-title">Tujuan & Manfaat</h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-title"><i class="fa-solid fa-chart-line me-2"></i>Analisis Kesenjangan</div>
+                        <div class="benefit-text">Mengidentifikasi wilayah dengan akses layanan ibadah terbatas.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-title"><i class="fa-solid fa-plus-square me-2"></i>Perencanaan Masjid Baru
+                        </div>
+                        <div class="benefit-text">Menentukan lokasi optimal berdasarkan analisis coverage area.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="benefit-card">
+                        <div class="benefit-title"><i class="fa-solid fa-check-circle me-2"></i>Pemerataan Akses</div>
+                        <div class="benefit-text">Mendukung pemerataan layanan keagamaan bagi seluruh warga.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="peta" class="section-container">
+            <div class="map-header">
+                <h3 class="info-title mb-0">Peta Interaktif</h3>
+                <a href="map/qgis2web/index.html#15/-7.9740/112.6583" target="_blank"
+                    class="btn btn-outline-primary fw-bold">
+                    <i class="fa-solid fa-maximize me-2"></i>Buka Peta Layar Penuh
+                </a>
+            </div>
+            <p class="text-muted small mb-3">Klik tombol di atas untuk membuka peta pada tab baru atau jelajahi langsung
+                melalui jendela di bawah ini.</p>
+            <iframe src="map/qgis2web/index.html"></iframe>
+        </section>
+
+        <section class="section-container">
+            <h3 class="info-title"><i class="fa-solid fa-info-circle me-2"></i>Statistik Deskripsi Proyek</h3>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">Titik Masjid</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">Layer Peta</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Data Terverifikasi</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Akses Online</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="identitas-penyusun">
+                <h3 class="info-title">Penyusun</h3>
+                <div class="divider-identitas"></div>
+                <h5>Tahira Laili Khansa</h5>
+                <p>23201219 | Teknik Informatika | Institut Asia Malang</p>
+            </div>
+        </section>
+    </div>
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0 small">
+                © 2026 WebGIS Sawojajar - Dibuat dengan penuh <i class="fa-solid fa-heart text-danger"></i> dan QGIS
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
